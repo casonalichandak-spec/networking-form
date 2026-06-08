@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Networking Register – Chandak Rahane & Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #1a56db; --blue-light: #ebf0ff;
+    --green: #057a55; --green-light: #e3f8ee;
+    --amber: #92400e; --amber-light: #fef3c7;
+    --coral: #9b1c1c; --coral-light: #fee2e2;
+    --purple: #5b21b6; --purple-light: #ede9fe;
+    --text: #111827; --muted: #6b7280;
+    --border: #e5e7eb; --bg: #f9fafb; --white: #ffffff;
+    --radius: 16px; --radius-sm: 10px;
+  }
+  html, body { min-height: 100%; background: var(--bg); font-family: 'DM Sans', sans-serif; color: var(--text); }
+  body { padding: 1.5rem 1rem 3rem; max-width: 540px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 1.75rem; }
+  .brand { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  header h1 { font-family: 'DM Serif Display', serif; font-size: 26px; font-weight: 400; color: var(--text); line-height: 1.2; }
+  header p { font-size: 14px; color: var(--muted); margin-top: 5px; }
+
+  .quad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .quad { border-radius: var(--radius); padding: 1.1rem 1rem; display: flex; flex-direction: column; gap: 10px; border: 1.5px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
+  .quad:focus-within { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .q1 { background: var(--blue-light);   border-color: #c7d7fb; }
+  .q2 { background: var(--green-light);  border-color: #a7f3d0; }
+  .q3 { background: var(--amber-light);  border-color: #fcd34d; }
+  .q4 { background: var(--coral-light);  border-color: #fca5a5; }
+  .q1:focus-within { border-color: var(--blue); }
+  .q2:focus-within { border-color: var(--green); }
+  .q3:focus-within { border-color: #d97706; }
+  .q4:focus-within { border-color: #dc2626; }
+
+  /* 5th field — full width purple */
+  .quad-full { border-radius: var(--radius); padding: 1.1rem 1rem; display: flex; flex-direction: column; gap: 10px; border: 1.5px solid #ddd6fe; background: var(--purple-light); transition: border-color 0.2s, box-shadow 0.2s; margin-bottom: 14px; }
+  .quad-full:focus-within { border-color: var(--purple); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .quad-full .quad-icon { background: #ddd6fe; }
+  .quad-full .quad-label { color: #3b0764; }
+  .quad-full input, .quad-full select { width: 100%; border: none; background: rgba(255,255,255,0.7); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 15px; font-family: 'DM Sans', sans-serif; color: var(--text); outline: none; transition: background 0.15s; appearance: none; }
+  .quad-full input::placeholder { color: #9ca3af; font-size: 14px; }
+  .quad-full input:focus, .quad-full select:focus { background: rgba(255,255,255,0.95); }
+  .quad-full input.err, .quad-full select.err { box-shadow: 0 0 0 2px #ef4444; }
+
+  .quad-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .q1 .quad-icon { background: #c7d7fb; } .q2 .quad-icon { background: #a7f3d0; }
+  .q3 .quad-icon { background: #fcd34d; } .q4 .quad-icon { background: #fca5a5; }
+  .quad-label { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; margin-top: 4px; }
+  .q1 .quad-label { color: #1e3a8a; } .q2 .quad-label { color: #064e3b; }
+  .q3 .quad-label { color: #78350f; } .q4 .quad-label { color: #7f1d1d; }
+
+  .quad input { width: 100%; border: none; background: rgba(255,255,255,0.7); border-radius: var(--radius-sm); padding: 9px 11px; font-size: 15px; font-family: 'DM Sans', sans-serif; color: var(--text); outline: none; transition: background 0.15s; }
+  .quad input::placeholder { color: #9ca3af; font-size: 14px; }
+  .quad input:focus { background: rgba(255,255,255,0.95); }
+  .quad input.err { box-shadow: 0 0 0 2px #ef4444; }
+
+  .err-msg { font-size: 11px; color: #dc2626; display: none; margin-top: -4px; }
+  .err-msg.show { display: block; }
+
+
+  .btn-submit { width: 100%; padding: 14px; background: var(--text); color: #fff; border: none; border-radius: var(--radius); font-size: 16px; font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer; letter-spacing: 0.3px; transition: background 0.15s, transform 0.1s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-submit:hover { background: #374151; }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:disabled { background: #9ca3af; cursor: not-allowed; transform: none; }
+  .spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .toast { display: none; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; margin-top: 12px; animation: slideIn 0.3s ease; }
+  @keyframes slideIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+  .toast.success { display: flex; background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+  .toast.error   { display: flex; background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+
+  footer { text-align: center; margin-top: 2rem; font-size: 12px; color: #9ca3af; }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Chandak Rahane &amp; Co.</p>
+  <h1>Networking Register</h1>
+  <p>Share your details to stay connected</p>
+</header>
+
+<form id="reg-form" novalidate>
+
+  <!-- 4 Quadrants -->
+  <div class="quad-grid">
+    <div class="quad q1">
+      <div class="quad-icon">👤</div>
+      <div class="quad-label">Your Name</div>
+      <input type="text" id="f-name" placeholder="Full name" autocomplete="name"/>
+      <span class="err-msg" id="e-name">Please enter your name</span>
+    </div>
+    <div class="quad q2">
+      <div class="quad-icon">📱</div>
+      <div class="quad-label">Contact</div>
+      <input type="tel" id="f-contact" placeholder="Mobile number" autocomplete="tel" inputmode="tel"/>
+      <span class="err-msg" id="e-contact">Please enter your number</span>
+    </div>
+    <div class="quad q3">
+      <div class="quad-icon">💼</div>
+      <div class="quad-label">Field / Profession</div>
+      <input type="text" id="f-field" placeholder="e.g. CA, Finance, Law" autocomplete="off"/>
+      <span class="err-msg" id="e-field">Please enter your field</span>
+    </div>
+    <div class="quad q4">
+      <div class="quad-icon">📍</div>
+      <div class="quad-label">Location</div>
+      <input type="text" id="f-location" placeholder="City or area" autocomplete="address-level2"/>
+      <span class="err-msg" id="e-location">Please enter your location</span>
+    </div>
+  </div>
+
+  <!-- 5th Field: Reference / Event — full width -->
+  <div class="quad-full">
+    <div class="quad-icon">🎯</div>
+    <div class="quad-label">Reference / Event</div>
+    <input type="text" id="f-event" placeholder="e.g. ICAI Conference, Goldman Sachs Program"/>
+    <span class="err-msg" id="e-event">Please select or enter an event</span>
+  </div>
+
+  <button type="submit" class="btn-submit" id="btn">
+    <span class="spinner" id="spinner"></span>
+    <span id="btn-text">Submit Details ✓</span>
+  </button>
+</form>
+
+<div class="toast" id="toast"></div>
+
+<footer>Chandak Rahane &amp; Co. · Nashik &nbsp;|&nbsp; Your data is used only for professional networking</footer>
+
+<script>
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKp3j4xhdjeMhjpnKcVnTLypEB8LXwtw2eibY1vL92kp4c72mK9Y8KaqBOkgtpSSFO/exec";
+
+  function getEventValue() {
+    return document.getElementById("f-event").value.trim();
+  }
+
+  const form    = document.getElementById("reg-form");
+  const btn     = document.getElementById("btn");
+  const btnTxt  = document.getElementById("btn-text");
+  const spinner = document.getElementById("spinner");
+  const toast   = document.getElementById("toast");
+
+  function validate() {
+    let ok = true;
+    [{id:"f-name",err:"e-name"},{id:"f-contact",err:"e-contact"},{id:"f-field",err:"e-field"},{id:"f-location",err:"e-location"}]
+    .forEach(({id,err}) => {
+      const inp = document.getElementById(id);
+      const msg = document.getElementById(err);
+      if (!inp.value.trim()) { inp.classList.add("err"); msg.classList.add("show"); ok = false; }
+      else { inp.classList.remove("err"); msg.classList.remove("show"); }
+    });
+    // validate event
+    const evtMsg = document.getElementById("e-event");
+    const evtInp = document.getElementById("f-event");
+    if (!getEventValue()) {
+      evtInp.classList.add("err"); evtMsg.classList.add("show"); ok = false;
+    } else {
+      evtInp.classList.remove("err"); evtMsg.classList.remove("show");
+    }
+    return ok;
+  }
+
+  function showToast(msg, type) {
+    toast.textContent = msg;
+    toast.className = "toast " + type;
+    setTimeout(() => { toast.className = "toast"; }, 4500);
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    btn.disabled = true;
+    spinner.style.display = "block";
+    btnTxt.textContent = "Submitting…";
+    const payload = {
+      name:     document.getElementById("f-name").value.trim(),
+      contact:  document.getElementById("f-contact").value.trim(),
+      field:    document.getElementById("f-field").value.trim(),
+      location: document.getElementById("f-location").value.trim(),
+      event:    getEventValue()
+    };
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: "POST", mode: "no-cors",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      });
+      showToast("✅ Thank you! Your details have been saved.", "success");
+      form.reset();
+    } catch (err) {
+      showToast("❌ Could not connect. Please try again.", "error");
+    }
+    btn.disabled = false;
+    spinner.style.display = "none";
+    btnTxt.textContent = "Submit Details ✓";
+  });
+</script>
+</body>
+</html>
